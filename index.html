@@ -1,0 +1,1356 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>درس‌یار متوسطه | بانک جزوه، فرمول و تست دبیرستان</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --primary: #1e40af;
+      --primary-light: #eff6ff;
+      --primary-dark: #1e3a8a;
+      --accent: #0d9488;
+      --danger: #dc2626;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --radius: 14px;
+      --shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: "Vazirmatn", "IRANSans", "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      padding: 16px 16px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 3px 12px rgba(30, 64, 175, 0.2);
+    }
+
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      background: rgba(255, 255, 255, 0.18);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+
+    .brand h1 {
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .brand p {
+      font-size: 11px;
+      opacity: 0.85;
+    }
+
+    .search-box {
+      display: flex;
+      gap: 8px;
+      background: #fff;
+      padding: 5px;
+      border-radius: 12px;
+    }
+
+    .search-box input {
+      flex: 1;
+      border: none;
+      outline: none;
+      padding: 8px 10px;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--text);
+      background: transparent;
+    }
+
+    .search-box button {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 16px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .search-box button:active {
+      transform: scale(0.97);
+    }
+
+    /* Main Container */
+    main {
+      max-width: 960px;
+      width: 100%;
+      margin: 18px auto;
+      padding: 0 14px;
+      flex: 1;
+    }
+
+    /* Grade Tabs */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      min-width: 95px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 4px 10px rgba(30, 64, 175, 0.2);
+    }
+
+    /* Mode Switcher */
+    .mode-bar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .mode-btn {
+      flex: 1;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 9px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .mode-btn.active {
+      background: var(--primary-light);
+      color: var(--primary);
+      border-color: #bfdbfe;
+    }
+
+    /* Cards */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--primary-light);
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .card h3 {
+      font-size: 15px;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .formula-box {
+      background: #f8fafc;
+      border: 1px dashed #cbd5e1;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin: 10px 0;
+      font-family: "Courier New", monospace;
+      direction: ltr;
+      text-align: center;
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--primary-dark);
+    }
+
+    .card p {
+      font-size: 13px;
+      color: #4b5563;
+    }
+
+    /* Quiz Section */
+    .quiz-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+
+    .quiz-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .quiz-q {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .quiz-opt {
+      display: block;
+      width: 100%;
+      text-align: right;
+      background: #f9fafb;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 14px;
+      margin-bottom: 8px;
+      font-family: inherit;
+      font-size: 14px;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .quiz-opt:hover {
+      background: var(--primary-light);
+    }
+
+    .quiz-opt.correct {
+      background: #dcfce7;
+      border-color: #16a34a;
+      color: #166534;
+      font-weight: 600;
+    }
+
+    .quiz-opt.wrong {
+      background: #fee2e2;
+      border-color: #dc2626;
+      color: #991b1b;
+    }
+
+    /* Pomodoro Timer */
+    .pomo-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 16px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      max-width: 420px;
+      margin: 0 auto;
+    }
+
+    .pomo-time {
+      font-size: 52px;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: 2px;
+      margin: 14px 0;
+      font-variant-numeric: tabular-nums;
+      direction: ltr;
+    }
+
+    .pomo-controls {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 14px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 18px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-secondary { background: #e5e7eb; color: var(--text); }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-accent { background: var(--accent); color: #fff; }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 20px 14px;
+      font-size: 12px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      margin-top: 28px;
+      background: var(--surface);
+    }
+
+    #secret-trigger {
+      cursor: pointer;
+      user-select: none;
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ==================== SECRET CHAT OVERLAY ==================== */
+    #chat-overlay {
+      position: fixed;
+      inset: 0;
+      background: #f1f5f9;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+    }
+
+    #chat-overlay.camo {
+      background: #f8fafc;
+    }
+
+    .chat-header {
+      background: #1e293b;
+      color: #fff;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    #chat-overlay.camo .chat-header {
+      background: var(--primary-dark);
+    }
+
+    .chat-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .status-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #f59e0b;
+      display: inline-block;
+    }
+
+    .status-dot.online { background: #22c55e; }
+    .status-dot.offline { background: #ef4444; }
+
+    .chat-actions {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .chat-actions button {
+      padding: 6px 10px;
+      font-size: 12px;
+      border-radius: 8px;
+      border: none;
+      font-family: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-panic {
+      background: #ef4444;
+      color: #fff;
+    }
+
+    .btn-camo {
+      background: #334155;
+      color: #fff;
+    }
+
+    .btn-settings {
+      background: #475569;
+      color: #fff;
+    }
+
+    /* Login Card inside Chat */
+    .chat-login-wrap {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .chat-login-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 22px;
+      width: 100%;
+      max-width: 390px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    }
+
+    .chat-login-card h2 {
+      font-size: 17px;
+      margin-bottom: 6px;
+    }
+
+    .chat-login-card p {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .field {
+      margin-bottom: 12px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .field input:focus {
+      border-color: var(--primary);
+    }
+
+    /* Settings Drawer */
+    .chat-settings-bar {
+      background: #e2e8f0;
+      padding: 10px 14px;
+      font-size: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #cbd5e1;
+    }
+
+    .chat-settings-bar label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    /* Messages Area */
+    .chat-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .msg-row {
+      display: flex;
+      flex-direction: column;
+      max-width: 82%;
+    }
+
+    .msg-row.mine {
+      align-self: flex-start;
+    }
+
+    .msg-row.theirs {
+      align-self: flex-end;
+    }
+
+    .msg-bubble {
+      padding: 9px 13px;
+      border-radius: 14px;
+      font-size: 14px;
+      word-break: break-word;
+      position: relative;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+    }
+
+    .msg-row.mine .msg-bubble {
+      background: #2563eb;
+      color: #fff;
+      border-bottom-right-radius: 4px;
+    }
+
+    .msg-row.theirs .msg-bubble {
+      background: #fff;
+      color: var(--text);
+      border-bottom-left-radius: 4px;
+      border: 1px solid #e2e8f0;
+    }
+
+    /* Camouflage styling for messages */
+    #chat-overlay.camo .msg-row {
+      max-width: 100%;
+      align-self: stretch;
+    }
+
+    #chat-overlay.camo .msg-bubble {
+      background: #fff !important;
+      color: var(--text) !important;
+      border: 1px solid #cbd5e1 !important;
+      border-radius: 10px !important;
+      border-right: 4px solid var(--primary) !important;
+    }
+
+    #chat-overlay.camo .msg-row.theirs .msg-bubble {
+      border-right-color: var(--accent) !important;
+    }
+
+    .msg-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 11px;
+      margin-bottom: 4px;
+      opacity: 0.85;
+    }
+
+    .msg-reply-ref {
+      font-size: 11px;
+      background: rgba(0, 0, 0, 0.12);
+      padding: 4px 8px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+      border-right: 2px solid currentColor;
+    }
+
+    .msg-row.theirs .msg-reply-ref,
+    #chat-overlay.camo .msg-reply-ref {
+      background: #f1f5f9;
+      color: #475569;
+    }
+
+    .msg-tools {
+      display: flex;
+      gap: 10px;
+      margin-top: 4px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .msg-tools button {
+      background: none;
+      border: none;
+      color: inherit;
+      font-family: inherit;
+      font-size: 11px;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    /* Reply Banner */
+    .reply-banner {
+      background: #e0e7ff;
+      color: #1e3a8a;
+      padding: 7px 14px;
+      font-size: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Input Bar */
+    .chat-input-bar {
+      background: #fff;
+      border-top: 1px solid var(--border);
+      padding: 10px;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .chat-input-bar input {
+      flex: 1;
+      padding: 11px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 22px;
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .chat-input-bar button {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 22px;
+      padding: 11px 18px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .empty-chat {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      margin: auto;
+      padding: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== PUBLIC STUDY WEBSITE ==================== -->
+  <header>
+    <div class="header-inner">
+      <div class="brand-row">
+        <div class="brand">
+          <div class="brand-icon">📚</div>
+          <div>
+            <h1>درس‌یار متوسطه</h1>
+            <p>بانک خلاصه‌درس، فرمول و تست دبیرستان</p>
+          </div>
+        </div>
+        <span style="font-size:12px; background:rgba(255,255,255,0.16); padding:4px 10px; border-radius:999px;">سال تحصیلی ۱۴۰۵-۱۴۰۶</span>
+      </div>
+      <form class="search-box" id="search-form">
+        <input type="text" id="search-input" placeholder="جستجو در فرمول‌ها و جزوه‌ها (مثلاً: فیزیک، مشتق، شیمی)..." autocomplete="off" />
+        <button type="submit">جستجو</button>
+      </form>
+    </div>
+  </header>
+
+  <main id="study-main">
+    <div class="tabs" id="grade-tabs">
+      <button class="tab-btn active" data-grade="10">پایه دهم</button>
+      <button class="tab-btn" data-grade="11">پایه یازدهم</button>
+      <button class="tab-btn" data-grade="12">پایه دوازدهم</button>
+    </div>
+
+    <div class="mode-bar">
+      <button class="mode-btn active" data-mode="notes">📖 جزوه و فرمول</button>
+      <button class="mode-btn" data-mode="quiz">📝 آزمونک تستی</button>
+      <button class="mode-btn" data-mode="pomo">⏱️ تایمر مطالعه</button>
+    </div>
+
+    <!-- Notes View -->
+    <section id="view-notes">
+      <div class="grid" id="notes-grid"></div>
+    </section>
+
+    <!-- Quiz View -->
+    <section id="view-quiz" class="hidden">
+      <div id="quiz-container"></div>
+    </section>
+
+    <!-- Pomodoro View -->
+    <section id="view-pomo" class="hidden">
+      <div class="pomo-box">
+        <h3>تایمر مطالعه پومودورو</h3>
+        <p style="font-size:13px; color:var(--muted); margin-top:4px;">۲۵ دقیقه تمرکز کامل روی درس، ۵ دقیقه استراحت</p>
+        <div class="pomo-time" id="pomo-display">25:00</div>
+        <div class="pomo-controls">
+          <button class="btn btn-primary" id="pomo-start">شروع</button>
+          <button class="btn btn-secondary" id="pomo-pause">توقف</button>
+          <button class="btn btn-secondary" id="pomo-reset">بازنشانی</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>سامانه آموزشی درس‌یار متوسطه دوم — کلیه حقوق محفوظ است.</p>
+    <p style="margin-top:6px;">
+      <span id="secret-trigger">نسخه ۲.۴.۱</span>
+    </p>
+  </footer>
+
+  <!-- ==================== SECRET CHAT OVERLAY ==================== -->
+  <div id="chat-overlay" class="hidden">
+    <div class="chat-header">
+      <div class="chat-title-wrap">
+        <span class="status-dot" id="conn-dot"></span>
+        <div>
+          <div style="font-size:14px; font-weight:700;" id="chat-header-title">اتاق گفتگوی خصوصی</div>
+          <div style="font-size:11px; opacity:0.8;" id="conn-text">آماده اتصال</div>
+        </div>
+      </div>
+      <div class="chat-actions">
+        <button class="btn-camo" id="btn-camo" title="تغییر ظاهر به انجمن درسی">حالت استتار</button>
+        <button class="btn-settings" id="btn-toggle-settings">تنظیمات</button>
+        <button class="btn-panic" id="btn-panic">بازگشت به درس ✕</button>
+      </div>
+    </div>
+
+    <!-- Settings Bar -->
+    <div class="chat-settings-bar hidden" id="chat-settings-bar">
+      <label>
+        <input type="checkbox" id="chk-autohide" checked />
+        خروج خودکار هنگام تغییر صفحه/برنامه
+      </label>
+      <div style="display:flex; gap:8px;">
+        <button class="btn btn-secondary" style="padding:5px 10px; font-size:11px;" id="btn-clear-chat">پاکسازی پیام‌ها</button>
+        <button class="btn btn-danger" style="padding:5px 10px; font-size:11px;" id="btn-leave-room">خروج از اتاق</button>
+      </div>
+    </div>
+
+    <!-- Room Login -->
+    <div class="chat-login-wrap" id="chat-login-wrap">
+      <div class="chat-login-card">
+        <h2>ورود به اتاق گفتگوی رمزنگاری‌شده</h2>
+        <p>شما و طرف مقابل دقیقاً یک <strong>کد اتاق مشترک</strong> (حداقل ۴ کاراکتر) وارد کنید تا پیام‌ها به صورت آنی و رمزنگاری‌شده بین دو گوشی همگام شوند.</p>
+        <form id="room-login-form">
+          <div class="field">
+            <label for="input-room">کد اتاق مشترک (مثلاً: math1405)</label>
+            <input type="password" id="input-room" placeholder="کد محرمانه مشترک..." required minlength="4" autocomplete="off" />
+          </div>
+          <div class="field">
+            <label for="input-name">نام نمایشی شما</label>
+            <input type="text" id="input-name" placeholder="مثلاً: علی یا سارا" required maxlength="20" autocomplete="off" />
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%; padding:11px;">ورود به اتاق</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Active Chat Area -->
+    <div id="chat-room-wrap" class="hidden" style="flex:1; display:flex; flex-direction:column; overflow:hidden;">
+      <div class="chat-messages" id="chat-messages">
+        <div class="empty-chat">اتصال برقرار شد. اولین پیام را ارسال کنید...</div>
+      </div>
+
+      <div class="reply-banner hidden" id="reply-banner">
+        <span id="reply-preview-text"></span>
+        <button type="button" id="cancel-reply" style="background:none; border:none; font-weight:700; cursor:pointer; color:inherit;">✕</button>
+      </div>
+
+      <form class="chat-input-bar" id="chat-send-form">
+        <input type="text" id="chat-msg-input" placeholder="پیام خود را بنویسید..." autocomplete="off" />
+        <button type="submit">ارسال</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    /* ==================== STUDY CONTENT DATA ==================== */
+    const STUDY_DATA = {
+      "10": {
+        notes: [
+          { subject: "ریاضی دهم", title: "دنباله حسابی و جمله عمومی", formula: "a_n = a_1 + (n - 1)d", desc: "در دنباله حسابی، تفاضل هر دو جمله متوالی مقدار ثابتی به نام قدر نسبت (d) است. مجموع n جمله اول برابر است با n/2 × (a_1 + a_n)." },
+          { subject: "فیزیک دهم", title: "فشار در شاره‌ها (مایعات)", formula: "P = P_0 + ρ g h", desc: "فشار در عمق h از سطح یک مایع ساکن با چگالی ρ به شکل ظرف بستگی ندارد و تنها به عمق، چگالی و شتاب گرانش وابسته است." },
+          { subject: "شیمی دهم", title: "جرم مولی و تعداد مول", formula: "n = m / M = N / N_A", desc: "یک مول از هر ماده شامل عدد آووگادرو (6.022 × 10²³) ذره است. با تقسیم جرم نمونه بر جرم مولی، تعداد مول به دست می‌آید." },
+          { subject: "زیست دهم", title: "تبادلات گازی در شش‌ها", formula: "Hb + 4O₂ ⇌ Hb(O₂)₄", desc: "بخش عمده اکسیژن در خون توسط هموگلوبین موجود در گویچه‌های قرمز منتقل می‌شود و بخش عمده کربن دی‌اکسید به صورت یون بی‌کربنات در خوناب حمل می‌گردد." }
+        ],
+        quiz: [
+          { q: "در دنباله حسابی با جمله اول 3 و قدر نسبت 4، جمله دهم کدام است؟", opts: ["36", "39", "40", "43"], ans: 1 },
+          { q: "فشار در عمق 2 متری آب (چگالی 1000 و g=10) ناشی از خود آب چقدر است؟", opts: ["2000 پاسکال", "10000 پاسکال", "20000 پاسکال", "5000 پاسکال"], ans: 2 },
+          { q: "تعداد الکترون‌های موجود در لایه ظرفیت اتم کربن (عدد اتمی 6) چند عدد است؟", opts: ["2", "4", "6", "8"], ans: 1 }
+        ]
+      },
+      "11": {
+        notes: [
+          { subject: "حسابان / ریاضی یازدهم", title: "مشتق توابع چندجمله‌ای", formula: "d/dx (x^n) = n · x^(n-1)", desc: "مشتق یک تابع در یک نقطه برابر شیب خط مماس بر نمودار تابع در آن نقطه است. مشتق هر عدد ثابت برابر صفر می‌باشد." },
+          { subject: "فیزیک یازدهم", title: "قانون کولن (نیروی الکتریکی)", formula: "F = k · |q₁ · q₂| / r²", desc: "نیروی بین دو بار نقطه‌ای با حاصل‌ضرب اندازه بارها نسبت مستقیم و با مجذور فاصله بین آن‌ها نسبت عکس دارد (k = 9×10⁹)." },
+          { subject: "فیزیک یازدهم", title: "قانون اهم و توان الکتریکی", formula: "V = R · I  |  P = V · I", desc: "اختلاف پتانسیل دو سر مقاومت اهمی برابر حاصل‌ضرب مقاومت در شدت جریان است. توان مصرفی نیز از رابطه R·I² به دست می‌آید." },
+          { subject: "شیمی یازدهم", title: "آنتالپی واکنش و قانون هس", formula: "ΔH = ΣΔH(محصولات) - ΣΔH(واکنش‌دهنده‌ها)", desc: "اگر ΔH منفی باشد واکنش گرماده و اگر مثبت باشد واکنش گرماگیر است. بر اساس قانون هس، گرمای واکنش به مسیر انجام آن بستگی ندارد." }
+        ],
+        quiz: [
+          { q: "مشتق تابع f(x) = 3x² - 5x + 7 در نقطه x = 2 برابر کدام است؟", opts: ["7", "12", "5", "9"], ans: 0 },
+          { q: "اگر فاصله بین دو بار الکتریکی دو برابر شود، نیروی بین آن‌ها چگونه تغییر می‌کند؟", opts: ["نصف می‌شود", "یک‌چهارم می‌شود", "دو برابر می‌شود", "چهار برابر می‌شود"], ans: 1 },
+          { q: "واکنش سوختن متان از نظر مبادله گرما چگونه است؟", opts: ["گرماگیر (ΔH > 0)", "گرماده (ΔH < 0)", "بدون تغییر آنتالپی", "برگشت‌پذیر ایزوترم"], ans: 1 }
+        ]
+      },
+      "12": {
+        notes: [
+          { subject: "ریاضی دوازدهم", title: "حدهای مهم مثلثاتی", formula: "lim (x→0) sin(x) / x = 1", desc: "در محاسبه حدهای مبهم 0/0، علاوه بر هم‌ارزی‌های مثلثاتی می‌توان از قاعده هوپیتال (مشتق صورت بر مشتق مخرج) نیز استفاده کرد." },
+          { subject: "فیزیک دوازدهم", title: "معادله حرکت با شتاب ثابت", formula: "x = ½ a t² + v₀ t + x₀", desc: "در حرکت روی خط راست با شتاب ثابت، سرعت متوسط برابر میانگین سرعت اولیه و نهایی است و نمودار مکان-زمان یک سهمی است." },
+          { subject: "فیزیک دوازدهم", title: "قانون دوم نیوتن", formula: "ΣF = m · a", desc: "شتاب جسم با برآیند نیروهای وارد بر آن نسبت مستقیم و با جرم جسم نسبت عکس دارد و هم‌جهت با نیروی خالص است." },
+          { subject: "شیمی دوازدهم", title: "محاسبه pH محلول‌های اسیدی", formula: "pH = -log[H⁺]", desc: "در دمای 25 درجه سانتی‌گراد، pH + pOH = 14 است. هرچه غلظت یون هیدرونیوم بیشتر باشد، مقدار pH کمتر و خاصیت اسیدی قوی‌تر است." }
+        ],
+        quiz: [
+          { q: "متحرکی از حال سکون با شتاب ثابت 2 m/s² شروع به حرکت می‌کند. پس از 4 ثانیه چه مسافتی طی کرده است؟", opts: ["8 متر", "16 متر", "32 متر", "12 متر"], ans: 1 },
+          { q: "pH محلولی با غلظت [H⁺] = 10⁻³ مولار در دمای اتاق چقدر است؟", opts: ["3", "11", "7", "4"], ans: 0 },
+          { q: "مقدار lim (x→0) sin(3x) / x برابر کدام گزینه است؟", opts: ["1", "0", "3", "1/3"], ans: 2 }
+        ]
+      }
+    };
+
+    /* ==================== STUDY UI LOGIC ==================== */
+    let currentGrade = "10";
+    let currentMode = "notes";
+    let searchQuery = "";
+    let quizScore = 0;
+
+    function renderNotes() {
+      const grid = document.getElementById("notes-grid");
+      const items = STUDY_DATA[currentGrade].notes.filter(item => {
+        if (!searchQuery) return true;
+        const q = searchQuery.toLowerCase();
+        return item.subject.toLowerCase().includes(q) ||
+               item.title.toLowerCase().includes(q) ||
+               item.desc.toLowerCase().includes(q);
+      });
+
+      if (items.length === 0) {
+        grid.innerHTML = `<div class="card" style="grid-column:1/-1; text-align:center; color:var(--muted);">موردی برای «${escapeHtml(searchQuery)}» در این پایه یافت نشد.</div>`;
+        return;
+      }
+
+      grid.innerHTML = items.map(item => `
+        <article class="card">
+          <span class="card-badge">${item.subject}</span>
+          <h3>${item.title}</h3>
+          <div class="formula-box">${item.formula}</div>
+          <p>${item.desc}</p>
+        </article>
+      `).join("");
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById("quiz-container");
+      const questions = STUDY_DATA[currentGrade].quiz;
+      quizScore = 0;
+      container.innerHTML = `
+        <div class="quiz-card" style="display:flex; justify-content:space-between; align-items:center;">
+          <strong>آزمونک پایه ${currentGrade === "10" ? "دهم" : currentGrade === "11" ? "یازدهم" : "دوازدهم"}</strong>
+          <span id="quiz-score-badge" style="color:var(--primary); font-weight:700;">امتیاز: 0 از ${questions.length}</span>
+        </div>
+      ` + questions.map((item, idx) => `
+        <div class="quiz-card" data-qidx="${idx}">
+          <div class="quiz-header"><span>سوال ${idx + 1}</span><span>تستی</span></div>
+          <div class="quiz-q">${item.q}</div>
+          ${item.opts.map((opt, oidx) => `<button class="quiz-opt" onclick="answerQuiz(${idx}, ${oidx}, this)">${opt}</button>`).join("")}
+        </div>
+      `).join("");
+    }
+
+    window.answerQuiz = function(qIdx, oIdx, btn) {
+      const card = btn.closest(".quiz-card");
+      if (card.dataset.answered) return;
+      card.dataset.answered = "1";
+      const q = STUDY_DATA[currentGrade].quiz[qIdx];
+      const buttons = card.querySelectorAll(".quiz-opt");
+      if (oIdx === q.ans) {
+        btn.classList.add("correct");
+        quizScore++;
+      } else {
+        btn.classList.add("wrong");
+        buttons[q.ans].classList.add("correct");
+      }
+      document.getElementById("quiz-score-badge").textContent = `امتیاز: ${quizScore} از ${STUDY_DATA[currentGrade].quiz.length}`;
+    };
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentGrade = btn.dataset.grade;
+        renderNotes();
+        renderQuiz();
+      });
+    });
+
+    document.querySelectorAll(".mode-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".mode-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentMode = btn.dataset.mode;
+        document.getElementById("view-notes").classList.toggle("hidden", currentMode !== "notes");
+        document.getElementById("view-quiz").classList.toggle("hidden", currentMode !== "quiz");
+        document.getElementById("view-pomo").classList.toggle("hidden", currentMode !== "pomo");
+      });
+    });
+
+    /* Pomodoro Timer */
+    let pomoSeconds = 25 * 60;
+    let pomoInterval = null;
+    function updatePomo() {
+      const m = String(Math.floor(pomoSeconds / 60)).padStart(2, "0");
+      const s = String(pomoSeconds % 60).padStart(2, "0");
+      document.getElementById("pomo-display").textContent = `${m}:${s}`;
+    }
+    document.getElementById("pomo-start").addEventListener("click", () => {
+      if (pomoInterval) return;
+      pomoInterval = setInterval(() => {
+        if (pomoSeconds > 0) {
+          pomoSeconds--;
+          updatePomo();
+        } else {
+          clearInterval(pomoInterval);
+          pomoInterval = null;
+          alert("وقت مطالعه تمام شد! ۵ دقیقه استراحت کنید.");
+        }
+      }, 1000);
+    });
+    document.getElementById("pomo-pause").addEventListener("click", () => {
+      clearInterval(pomoInterval);
+      pomoInterval = null;
+    });
+    document.getElementById("pomo-reset").addEventListener("click", () => {
+      clearInterval(pomoInterval);
+      pomoInterval = null;
+      pomoSeconds = 25 * 60;
+      updatePomo();
+    });
+
+    /* ==================== SECRET ENTRY TRIGGERS ==================== */
+    // Method 1: Search "0000" or "ورود"
+    document.getElementById("search-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const val = document.getElementById("search-input").value.trim();
+      if (val === "0000" || val === "ورود") {
+        document.getElementById("search-input").value = "";
+        searchQuery = "";
+        renderNotes();
+        openSecretChat();
+        return;
+      }
+      searchQuery = val;
+      if (currentMode !== "notes") {
+        document.querySelector('.mode-btn[data-mode="notes"]').click();
+      }
+      renderNotes();
+    });
+
+    // Method 2: Triple tap on "نسخه ۲.۴.۱"
+    let tapCount = 0;
+    let tapTimer = null;
+    document.getElementById("secret-trigger").addEventListener("click", () => {
+      tapCount++;
+      clearTimeout(tapTimer);
+      if (tapCount >= 3) {
+        tapCount = 0;
+        openSecretChat();
+      } else {
+        tapTimer = setTimeout(() => { tapCount = 0; }, 900);
+      }
+    });
+
+    /* ==================== E2E ENCRYPTED REAL-TIME CHAT ==================== */
+    const chatOverlay = document.getElementById("chat-overlay");
+    const chatLoginWrap = document.getElementById("chat-login-wrap");
+    const chatRoomWrap = document.getElementById("chat-room-wrap");
+    const chatMessagesEl = document.getElementById("chat-messages");
+    const connDot = document.getElementById("conn-dot");
+    const connText = document.getElementById("conn-text");
+
+    let activeRoomCode = "";
+    let activeUserName = "";
+    let activeTopic = "";
+    let cryptoKey = null;
+    let ws = null;
+    let reconnectTimer = null;
+    let messages = [];
+    let seenIds = new Set();
+    let replyTo = null;
+    let isCamo = false;
+
+    function openSecretChat() {
+      chatOverlay.classList.remove("hidden");
+      if (activeRoomCode && activeUserName) {
+        chatLoginWrap.classList.add("hidden");
+        chatRoomWrap.classList.remove("hidden");
+        renderMessages();
+        if (!ws || ws.readyState !== WebSocket.OPEN) {
+          connectWebSocket();
+        }
+      } else {
+        chatLoginWrap.classList.remove("hidden");
+        chatRoomWrap.classList.add("hidden");
+      }
+    }
+
+    function panicExit() {
+      chatOverlay.classList.add("hidden");
+      chatMessagesEl.innerHTML = "";
+      document.getElementById("chat-settings-bar").classList.add("hidden");
+      // Switch to a random grade & notes view immediately
+      const grades = ["10", "11", "12"];
+      const randomGrade = grades[Math.floor(Math.random() * grades.length)];
+      document.querySelector(`.tab-btn[data-grade="${randomGrade}"]`).click();
+      document.querySelector('.mode-btn[data-mode="notes"]').click();
+      window.scrollTo(0, 0);
+    }
+
+    document.getElementById("btn-panic").addEventListener("click", panicExit);
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !chatOverlay.classList.contains("hidden")) {
+        panicExit();
+      }
+    });
+
+    document.addEventListener("visibilitychange", () => {
+      const autoHide = document.getElementById("chk-autohide").checked;
+      if (document.hidden && autoHide && !chatOverlay.classList.contains("hidden")) {
+        panicExit();
+      }
+    });
+
+    document.getElementById("btn-toggle-settings").addEventListener("click", () => {
+      document.getElementById("chat-settings-bar").classList.toggle("hidden");
+    });
+
+    document.getElementById("btn-camo").addEventListener("click", () => {
+      isCamo = !isCamo;
+      chatOverlay.classList.toggle("camo", isCamo);
+      document.getElementById("btn-camo").textContent = isCamo ? "حالت عادی" : "حالت استتار";
+      document.getElementById("chat-header-title").textContent = isCamo ? "انجمن رفع اشکال درسی" : "اتاق گفتگوی خصوصی";
+      renderMessages();
+    });
+
+    document.getElementById("btn-clear-chat").addEventListener("click", () => {
+      if (confirm("پیام‌ها از صفحه شما پاک شوند؟")) {
+        messages = [];
+        if (activeTopic) localStorage.removeItem("dy_hist_" + activeTopic);
+        renderMessages();
+      }
+    });
+
+    document.getElementById("btn-leave-room").addEventListener("click", () => {
+      if (ws) { ws.close(); ws = null; }
+      clearTimeout(reconnectTimer);
+      activeRoomCode = "";
+      activeUserName = "";
+      activeTopic = "";
+      cryptoKey = null;
+      messages = [];
+      seenIds.clear();
+      chatMessagesEl.innerHTML = "";
+      chatRoomWrap.classList.add("hidden");
+      chatLoginWrap.classList.remove("hidden");
+      document.getElementById("chat-settings-bar").classList.add("hidden");
+      setConnStatus("offline", "خارج شدید");
+    });
+
+    /* Crypto Helpers (Web Crypto AES-GCM with fallback for non-HTTPS local testing) */
+    async function deriveTopicAndKey(roomCode) {
+      const clean = roomCode.trim();
+      if (window.crypto && window.crypto.subtle) {
+        const enc = new TextEncoder();
+        const hashBuf = await crypto.subtle.digest("SHA-256", enc.encode("darsyar-topic-v1:" + clean));
+        const hashHex = Array.from(new Uint8Array(hashBuf)).map(b => b.toString(16).padStart(2, "0")).join("");
+        activeTopic = "dy_" + hashHex.slice(0, 28);
+
+        const baseKey = await crypto.subtle.importKey("raw", enc.encode(clean), "PBKDF2", false, ["deriveKey"]);
+        cryptoKey = await crypto.subtle.deriveKey(
+          { name: "PBKDF2", salt: enc.encode("darsyar-salt-2026"), iterations: 50000, hash: "SHA-256" },
+          baseKey,
+          { name: "AES-GCM", length: 256 },
+          false,
+          ["encrypt", "decrypt"]
+        );
+      } else {
+        // Fallback if opened via file://
+        let h = 2166136261;
+        for (let i = 0; i < clean.length; i++) {
+          h ^= clean.charCodeAt(i);
+          h = Math.imul(h, 16777619);
+        }
+        activeTopic = "dy_fb_" + (h >>> 0).toString(16) + "_" + clean.length;
+        cryptoKey = null;
+      }
+    }
+
+    async function encryptPayload(obj) {
+      const json = JSON.stringify(obj);
+      if (cryptoKey && window.crypto && window.crypto.subtle) {
+        const iv = crypto.getRandomValues(new Uint8Array(12));
+        const enc = new TextEncoder().encode(json);
+        const cipher = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, cryptoKey, enc);
+        const combined = new Uint8Array(iv.length + cipher.byteLength);
+        combined.set(iv, 0);
+        combined.set(new Uint8Array(cipher), iv.length);
+        return "E1:" + btoa(String.fromCharCode(...combined));
+      }
+      return "P1:" + btoa(unescape(encodeURIComponent(json)));
+    }
+
+    async function decryptPayload(str) {
+      try {
+        if (str.startsWith("E1:") && cryptoKey && window.crypto && window.crypto.subtle) {
+          const raw = Uint8Array.from(atob(str.slice(3)), c => c.charCodeAt(0));
+          const iv = raw.slice(0, 12);
+          const data = raw.slice(12);
+          const plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv }, cryptoKey, data);
+          return JSON.parse(new TextDecoder().decode(plain));
+        } else if (str.startsWith("P1:")) {
+          return JSON.parse(decodeURIComponent(escape(atob(str.slice(3)))));
+        }
+      } catch (e) {
+        return null;
+      }
+      return null;
+    }
+
+    /* Room Login */
+    document.getElementById("room-login-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const room = document.getElementById("input-room").value.trim();
+      const name = document.getElementById("input-name").value.trim();
+      if (room.length < 4 || !name) return;
+
+      activeRoomCode = room;
+      activeUserName = name;
+      await deriveTopicAndKey(room);
+
+      // Load local cached history for this room
+      messages = [];
+      seenIds.clear();
+      try {
+        const saved = JSON.parse(localStorage.getItem("dy_hist_" + activeTopic) || "[]");
+        if (Array.isArray(saved)) {
+          saved.forEach(m => {
+            if (m && m.id && !seenIds.has(m.id)) {
+              seenIds.add(m.id);
+              messages.push(m);
+            }
+          });
+        }
+      } catch (_) {}
+
+      chatLoginWrap.classList.add("hidden");
+      chatRoomWrap.classList.remove("hidden");
+      renderMessages();
+      connectWebSocket();
+    });
+
+    function setConnStatus(state, text) {
+      connDot.className = "status-dot " + (state === "online" ? "online" : state === "offline" ? "offline" : "");
+      connText.textContent = text;
+    }
+
+    function connectWebSocket() {
+      if (!activeTopic) return;
+      if (ws) { try { ws.close(); } catch (_) {} }
+      clearTimeout(reconnectTimer);
+      setConnStatus("connecting", "در حال اتصال...");
+
+      try {
+        ws = new WebSocket(`wss://ntfy.sh/${activeTopic}/ws?since=12h`);
+        ws.onopen = () => {
+          setConnStatus("online", "متصل (رمزنگاری فعال)");
+        };
+        ws.onmessage = async (event) => {
+          try {
+            const packet = JSON.parse(event.data);
+            if (packet.event !== "message" || !packet.message) return;
+            const decrypted = await decryptPayload(packet.message);
+            if (!decrypted || !decrypted.id) return;
+            if (seenIds.has(decrypted.id)) return;
+            seenIds.add(decrypted.id);
+            messages.push(decrypted);
+            messages.sort((a, b) => a.ts - b.ts);
+            saveLocalHistory();
+            if (!chatOverlay.classList.contains("hidden")) {
+              renderMessages();
+            }
+          } catch (_) {}
+        };
+        ws.onclose = () => {
+          if (!activeTopic) return;
+          setConnStatus("offline", "قطع شد — تلاش مجدد...");
+          reconnectTimer = setTimeout(connectWebSocket, 3500);
+        };
+        ws.onerror = () => {
+          setConnStatus("offline", "خطا در اتصال");
+        };
+      } catch (err) {
+        setConnStatus("offline", "عدم دسترسی به سرور");
+      }
+    }
+
+    function saveLocalHistory() {
+      try {
+        localStorage.setItem("dy_hist_" + activeTopic, JSON.stringify(messages.slice(-150)));
+      } catch (_) {}
+    }
+
+    /* Send Message */
+    document.getElementById("chat-send-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const input = document.getElementById("chat-msg-input");
+      const text = input.value.trim();
+      if (!text || !activeTopic) return;
+
+      const msgObj = {
+        id: Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 7),
+        sender: activeUserName,
+        text: text,
+        ts: Date.now(),
+        reply: replyTo ? { sender: replyTo.sender, text: replyTo.text.slice(0, 60) } : null
+      };
+
+      input.value = "";
+      clearReply();
+
+      // Optimistic local display
+      seenIds.add(msgObj.id);
+      messages.push(msgObj);
+      saveLocalHistory();
+      renderMessages();
+
+      try {
+        const payload = await encryptPayload(msgObj);
+        await fetch(`https://ntfy.sh/${activeTopic}`, {
+          method: "POST",
+          body: payload
+        });
+      } catch (err) {
+        setConnStatus("offline", "خطا در ارسال پیام");
+      }
+    });
+
+    function setReply(id) {
+      const target = messages.find(m => m.id === id);
+      if (!target) return;
+      replyTo = target;
+      document.getElementById("reply-preview-text").textContent = `پاسخ به ${isCamo ? "پیام" : target.sender}: ${target.text.slice(0, 45)}`;
+      document.getElementById("reply-banner").classList.remove("hidden");
+      document.getElementById("chat-msg-input").focus();
+    }
+
+    function clearReply() {
+      replyTo = null;
+      document.getElementById("reply-banner").classList.add("hidden");
+    }
+    document.getElementById("cancel-reply").addEventListener("click", clearReply);
+
+    window.replyMsg = setReply;
+    window.deleteLocalMsg = function(id) {
+      messages = messages.filter(m => m.id !== id);
+      saveLocalHistory();
+      renderMessages();
+    };
+
+    function formatTime(ts) {
+      const d = new Date(ts);
+      return d.toLocaleTimeString("fa-IR", { hour: "2-digit", minute: "2-digit" });
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderMessages() {
+      if (messages.length === 0) {
+        chatMessagesEl.innerHTML = `<div class="empty-chat">${isCamo ? "هنوز پرسشی ثبت نشده است." : "اتصال برقرار شد. پیام بفرستید..."}</div>`;
+        return;
+      }
+
+      chatMessagesEl.innerHTML = messages.map(m => {
+        const isMine = m.sender === activeUserName;
+        const displaySender = isCamo
+          ? (isMine ? "سوال دانش‌آموز" : "پاسخ دبیر راهنما")
+          : escapeHtml(m.sender);
+
+        const replyHtml = m.reply
+          ? `<div class="msg-reply-ref">↩ ${isCamo ? "در پاسخ به پیام قبلی" : escapeHtml(m.reply.sender)}: ${escapeHtml(m.reply.text)}</div>`
+          : "";
+
+        return `
+          <div class="msg-row ${isMine ? "mine" : "theirs"}">
+            <div class="msg-bubble">
+              <div class="msg-meta">
+                <strong>${displaySender}</strong>
+                <span>${formatTime(m.ts)}</span>
+              </div>
+              ${replyHtml}
+              <div>${escapeHtml(m.text)}</div>
+            </div>
+            <div class="msg-tools">
+              <button type="button" onclick="replyMsg('${m.id}')">پاسخ</button>
+              <button type="button" onclick="deleteLocalMsg('${m.id}')">حذف</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      chatMessagesEl.scrollTop = chatMessagesEl.scrollHeight;
+    }
+
+    /* Init */
+    renderNotes();
+    renderQuiz();
+  </script>
+</body>
+</html>
